@@ -1,0 +1,19 @@
+.avatar {
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+}
+.avatar[data-ring] {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--line-soft);
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

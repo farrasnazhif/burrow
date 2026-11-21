@@ -1,0 +1,56 @@
+.note {
+  position: relative;
+  background: var(--note);
+  padding: 28px 22px 22px;
+  border-radius: var(--radius-note);
+  box-shadow: var(--shadow-note);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: rotate(var(--tilt));
+  transition: transform 0.2s ease;
+}
+.note:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .note,
+  .note:hover {
+    transition: none;
+  }
+}
+.pin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  margin-left: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid;
+  box-shadow: var(--shadow-pin);
+}
+.label {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--note) 50%, #e3daca 50%);
+}

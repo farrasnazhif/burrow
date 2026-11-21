@@ -1,0 +1,28 @@
+.wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  display: inline-flex;
+  pointer-events: none;
+}
+.input {
+  height: 44px;
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0 14px 0 38px;
+  font-size: 15px;
+}
+.input:focus {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+  border-color: var(--sky);
+}

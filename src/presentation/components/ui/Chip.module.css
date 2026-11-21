@@ -1,0 +1,39 @@
+.chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.low,
+.active,
+.success {
+  background: var(--success-soft);
+  color: var(--fitness-text);
+}
+.medium,
+.paused,
+.streak {
+  background: var(--learning-tint);
+  color: var(--learning-text);
+}
+.high {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+.archived {
+  background: #ede6da;
+  color: var(--ink-3);
+}
+.public {
+  background: var(--sky-tint);
+  color: var(--sky-text);
+}
+.neutral {
+  background: var(--inset);
+  color: var(--ink-3);
+}

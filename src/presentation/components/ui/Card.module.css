@@ -1,0 +1,33 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+}
+.tile {
+  border-radius: var(--radius-tile);
+}
+.green {
+  background: var(--success-tint);
+  border-color: var(--success-border);
+}
+.sunflower {
+  background: var(--learning-tint);
+  border-color: #f6e2b3;
+}
+.sky {
+  background: var(--sky-tint);
+  border-color: #ccdbff;
+}
+.lavender {
+  background: var(--lavender-tint);
+  border-color: var(--lavender-border);
+}
+.default {
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
