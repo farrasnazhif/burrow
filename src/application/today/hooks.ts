@@ -2,8 +2,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { habitsApi } from "@/infrastructure/api/habits.api";
-import type { CheckInResult, FeedItem, Today } from "@/infrastructure/api/schemas";
+import type { CheckInResult, FeedItem, HabitDetail, Today } from "@/infrastructure/api/schemas";
 import { socialApi } from "@/infrastructure/api/social.api";
+import { applyDetailCheckIn } from "../habits/detail";
 import { habitKeys } from "../habits/hooks";
 import { applyCheckIn } from "./today";
 
@@ -21,13 +22,20 @@ export function useCheckIn(onMilestone?: (result: CheckInResult, habitName: stri
   return useMutation({
     mutationFn: ({ habitId, date, done }: { habitId: string; date: string; done: boolean; habitName: string }) =>
       habitsApi.checkIn(habitId, date, done),
+    // Patch both screens that can tend: the dashboard and the habit's detail page.
     onMutate: async ({ habitId, done }) => {
-      await queryClient.cancelQueries({ queryKey: todayKey });
+      const detailKey = habitKeys.detail(habitId);
+      await queryClient.cancelQueries({ queryKey: habitKeys.all });
       const previous = queryClient.getQueryData<Today>(todayKey);
+      const previousDetail = queryClient.getQueryData<HabitDetail>(detailKey);
       if (previous) queryClient.setQueryData(todayKey, applyCheckIn(previous, habitId, done));
-      return { previous };
+      if (previousDetail) queryClient.setQueryData(detailKey, applyDetailCheckIn(previousDetail, done));
+      return { previous, previousDetail };
     },
-    onError: (_error, _vars, context) => context?.previous && queryClient.setQueryData(todayKey, context.previous),
+    onError: (_error, { habitId }, context) => {
+      if (context?.previous) queryClient.setQueryData(todayKey, context.previous);
+      if (context?.previousDetail) queryClient.setQueryData(habitKeys.detail(habitId), context.previousDetail);
+    },
     onSuccess: (result, { habitName }) => result.milestone && onMilestone?.(result, habitName),
     onSettled: () => queryClient.invalidateQueries({ queryKey: habitKeys.all }),
   });

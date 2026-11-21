@@ -115,3 +115,20 @@ export const feedSchema = z.object({
   ),
 });
 export type FeedItem = z.infer<typeof feedSchema>["items"][number];
+
+/** GET /habits/:id: the view plus the numbers on the detail page's pinned notes. */
+export const habitDetailSchema = habitViewSchema.extend({
+  today: z.string(),
+  totalTended: z.number(),
+  last30: z.object({ done: z.number(), due: z.number() }),
+  attachmentCount: z.number(),
+});
+export type HabitDetail = z.infer<typeof habitDetailSchema>;
+
+export const calendarSchema = z.object({
+  month: z.string(),
+  days: z.array(z.object({ date: z.string(), state: weekCellSchema })),
+});
+export type Calendar = z.infer<typeof calendarSchema>;
+
+export const attachmentListSchema = z.object({ items: z.array(attachmentSchema) });

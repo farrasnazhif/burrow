@@ -54,7 +54,11 @@ api.interceptors.response.use(undefined, async (error: AxiosError<{ message?: st
     if (await refreshAccessToken()) return api(config);
   }
 
-  const data = error.response?.data;
+  let data = error.response?.data;
+  // File downloads ask for a Blob, so their JSON error body arrives as a Blob too.
+  if (typeof Blob !== "undefined" && (data as unknown) instanceof Blob) {
+    data = await (data as unknown as Blob).text().then(JSON.parse).catch(() => undefined);
+  }
   const message = Array.isArray(data?.message) ? data.message[0] : data?.message;
   throw new ApiError(message ?? (status ? "Something went wrong." : "Can't reach the burrow. Check your connection."), status, data?.field);
 });

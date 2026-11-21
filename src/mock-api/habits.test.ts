@@ -114,3 +114,48 @@ describe("today, check-ins and cheers", async () => {
     expect(items[0].text).toBe("tended Morning run · 45-day dig");
   });
 });
+
+import { GET as calendar } from "@/app/api/v1/habits/[id]/calendar/route";
+import { GET as listFiles } from "@/app/api/v1/habits/[id]/attachments/route";
+import { DELETE as deleteFile } from "@/app/api/v1/attachments/[id]/route";
+import { GET as download } from "@/app/api/v1/attachments/[id]/download/route";
+import { DELETE as deleteHabit } from "@/app/api/v1/habits/[id]/route";
+
+describe("habit detail, calendar, attachments and delete", async () => {
+  const rafi = await tokenFor("rafi@student.ac.id");
+  const nadia = await tokenFor("nadia@burrow.local");
+  const get = (headers: Record<string, string>, url = "http://t") => new Request(url, { headers });
+  const del = (headers: Record<string, string>) => new Request("http://t", { method: "DELETE", headers });
+
+  it("returns the pinned-note numbers", async () => {
+    const habit = await (await getHabit(get(rafi), idCtx("rafi-2"))).json();
+    expect(habit.today).toBe(todayIn("Asia/Jakarta"));
+    expect(habit.totalTended).toBeGreaterThanOrEqual(29);
+    expect(habit.last30.due).toBe(29); // today is still pending, so it doesn't count yet
+  });
+
+  it("returns one state per day of the month", async () => {
+    const res = await calendar(get(rafi, "http://t?month=2026-02"), idCtx("rafi-2"));
+    const body = await res.json();
+    expect(body.days).toHaveLength(28);
+    expect((await calendar(get(rafi, "http://t?month=2026-13"), idCtx("rafi-2"))).status).toBe(400);
+  });
+
+  it("lists, downloads and deletes attachments for the owner only", async () => {
+    const { items } = await (await listFiles(get(rafi), idCtx("rafi-2"))).json();
+    expect(items.map((a: { name: string }) => a.name)).toContain("reading-log-october.pdf");
+    const file = await download(get(rafi), idCtx("att-3"));
+    expect(file.headers.get("content-type")).toBe("application/pdf");
+    expect((await file.text()).startsWith("%PDF")).toBe(true);
+    expect((await download(get(nadia), idCtx("att-3"))).status).toBe(403);
+    expect((await deleteFile(del(nadia), idCtx("att-3"))).status).toBe(403);
+    expect((await deleteFile(del(rafi), idCtx("att-3"))).status).toBe(200);
+    expect((await download(get(rafi), idCtx("att-3"))).status).toBe(404);
+  });
+
+  it("deletes a habit as owner (200), then it is gone (404); non-owner gets 403", async () => {
+    expect((await deleteHabit(del(nadia), idCtx("rafi-9"))).status).toBe(403);
+    expect((await deleteHabit(del(rafi), idCtx("rafi-9"))).status).toBe(200);
+    expect((await getHabit(get(rafi), idCtx("rafi-9"))).status).toBe(404);
+  });
+});

@@ -8,6 +8,8 @@ export const habitKeys = {
   all: ["habits"] as const,
   list: (params: HabitListParams) => ["habits", "list", params] as const,
   detail: (id: string) => ["habits", "detail", id] as const,
+  calendar: (id: string) => ["habits", "detail", id, "calendar"] as const,
+  attachments: (id: string) => ["habits", "detail", id, "attachments"] as const,
 };
 
 export function useHabitList(params: HabitListParams) {
@@ -16,7 +18,43 @@ export function useHabitList(params: HabitListParams) {
 }
 
 export function useHabit(id: string) {
-  return useQuery({ queryKey: habitKeys.detail(id), queryFn: () => habitsApi.get(id) });
+  return useQuery({ queryKey: habitKeys.detail(id), queryFn: () => habitsApi.get(id), enabled: !!id });
+}
+
+export function useCalendar(id: string) {
+  return useQuery({ queryKey: habitKeys.calendar(id), queryFn: () => habitsApi.calendar(id) });
+}
+
+export function useAttachments(habitId: string) {
+  return useQuery({ queryKey: habitKeys.attachments(habitId), queryFn: () => habitsApi.attachments(habitId) });
+}
+
+export function useUploadAttachment(habitId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (file: File) => habitsApi.uploadAttachment(habitId, file),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: habitKeys.detail(habitId) }),
+  });
+}
+
+export function useRemoveAttachment(habitId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: habitsApi.removeAttachment,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: habitKeys.detail(habitId) }),
+  });
+}
+
+export function useDeleteHabit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: habitsApi.remove,
+    onSuccess: (_data, id) => {
+      // Drop the deleted habit's own queries (refetching them would 404), refresh the rest.
+      queryClient.removeQueries({ queryKey: habitKeys.detail(id) });
+      return queryClient.invalidateQueries({ queryKey: habitKeys.all });
+    },
+  });
 }
 
 /**

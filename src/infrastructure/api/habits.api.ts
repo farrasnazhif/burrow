@@ -1,6 +1,15 @@
 import type { Category, Habit, HabitStatus } from "@/domain/entities";
 import { api } from "./client";
-import { attachmentSchema, checkInResultSchema, habitListSchema, habitViewSchema, todaySchema } from "./schemas";
+import {
+  attachmentListSchema,
+  attachmentSchema,
+  calendarSchema,
+  checkInResultSchema,
+  habitDetailSchema,
+  habitListSchema,
+  habitViewSchema,
+  todaySchema,
+} from "./schemas";
 
 export interface HabitListParams {
   q?: string;
@@ -23,7 +32,7 @@ export const habitsApi = {
     const params = { ...rest, category: category ?? undefined, status: status ?? undefined, q: rest.q || undefined };
     return habitListSchema.parse((await api.get("/habits", { params })).data);
   },
-  get: async (id: string) => habitViewSchema.parse((await api.get(`/habits/${id}`)).data),
+  get: async (id: string) => habitDetailSchema.parse((await api.get(`/habits/${id}`)).data),
   create: async (input: HabitInput) => habitViewSchema.parse((await api.post("/habits", input)).data),
   update: async (id: string, input: Partial<HabitInput>) => habitViewSchema.parse((await api.patch(`/habits/${id}`, input)).data),
   uploadAttachment: async (habitId: string, file: File) => {
@@ -37,4 +46,15 @@ export const habitsApi = {
     const url = `/habits/${habitId}/check-ins/${date}`;
     return checkInResultSchema.parse((done ? await api.put(url) : await api.delete(url)).data);
   },
+  remove: async (id: string) => {
+    await api.delete(`/habits/${id}`);
+  },
+  calendar: async (id: string, month?: string) =>
+    calendarSchema.parse((await api.get(`/habits/${id}/calendar`, { params: { month } })).data),
+  attachments: async (habitId: string) => attachmentListSchema.parse((await api.get(`/habits/${habitId}/attachments`)).data).items,
+  removeAttachment: async (id: string) => {
+    await api.delete(`/attachments/${id}`);
+  },
+  /** The file as a Blob (the request needs the auth header, so a plain <a href> can't download it). */
+  downloadAttachment: async (id: string) => (await api.get<Blob>(`/attachments/${id}/download`, { responseType: "blob" })).data,
 };

@@ -1,8 +1,8 @@
 import { addDays, startOfWeek, todayIn } from "@/domain/date";
-import { bestRun, isDue, isScheduled } from "@/domain/streak";
+import { bestRun, isDue } from "@/domain/streak";
 import { requireUser } from "@/mock-api/auth";
 import { db } from "@/mock-api/db";
-import { doneDates, habitView } from "@/mock-api/habits";
+import { dayState, doneDates, habitView } from "@/mock-api/habits";
 import { handle } from "@/mock-api/http";
 
 /**
@@ -19,13 +19,7 @@ export const GET = handle((req) => {
     .filter((h) => h.status === "ACTIVE")
     .map((h) => {
       const done = doneDates(h.id);
-      const week = Array.from({ length: 7 }, (_, i) => {
-        const day = addDays(monday, i);
-        if (day > today) return "AHEAD";
-        if (!isScheduled(h, day)) return "REST";
-        if (done.has(day)) return "DONE";
-        return day === today ? "TODAY" : "MISSED";
-      });
+      const week = Array.from({ length: 7 }, (_, i) => dayState(h, done, addDays(monday, i), today));
       return { ...habitView(h), dueToday: isDue(h, today), week };
     });
 

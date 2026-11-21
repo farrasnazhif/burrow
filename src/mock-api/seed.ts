@@ -208,6 +208,14 @@ function generateCheckIns(habit: Habit, spec: HabitSpec, today: ISODate, random:
   return dates.map((date) => ({ habitId: habit.id, date }));
 }
 
+const PLACEHOLDER_JPEG = Uint8Array.from(
+  atob("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA="),
+  (c) => c.charCodeAt(0),
+);
+const PLACEHOLDER_PDF = new TextEncoder().encode(
+  "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF",
+);
+
 const minutesAgo = (n: number) => new Date(Date.now() - n * 60_000).toISOString();
 
 export function seed(): Db {
@@ -297,6 +305,10 @@ export function seed(): Db {
   file("att-1", "page-photo-nov-19.jpg", "image/jpeg", 2_400_000, 1);
   file("att-2", "book-cover-the-hobbit.jpg", "image/jpeg", 1_200_000, 19);
   file("att-3", "reading-log-october.pdf", "application/pdf", 340_000, 20);
+  // shortcut: tiny placeholder bodies so seeded files can be downloaded; their listed sizes are the mockup's.
+  db.files.set("att-1", PLACEHOLDER_JPEG);
+  db.files.set("att-2", PLACEHOLDER_JPEG);
+  db.files.set("att-3", PLACEHOLDER_PDF);
 
   return db;
 }

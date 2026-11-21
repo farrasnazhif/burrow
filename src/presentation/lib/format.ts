@@ -60,3 +60,16 @@ export function partOfDay(timeZone: string, now = new Date()): string {
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone }).format(now));
   return hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
 }
+
+/** "2026-10-02" → "2 Oct" */
+export function shortDate(date: string): string {
+  return new Date(`${date.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
+/** A timestamp relative to the user's today: "today", "yesterday" or "2 Nov". */
+export function relativeDay(timestamp: string, today: string, timeZone: string): string {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(timestamp));
+  if (day === today) return "today";
+  const yesterday = new Date(Date.parse(`${today}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  return day === yesterday ? "yesterday" : shortDate(day);
+}

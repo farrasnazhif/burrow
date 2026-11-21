@@ -1,7 +1,7 @@
-import { todayIn } from "@/domain/date";
+import { addDays, todayIn, type ISODate } from "@/domain/date";
 import { ForbiddenError, NotFoundError } from "@/domain/errors";
 import type { Habit } from "@/domain/entities";
-import { bestStreak, currentStreak, layerFor } from "@/domain/streak";
+import { bestStreak, currentStreak, isScheduled, layerFor } from "@/domain/streak";
 import { requireUser } from "./auth";
 import { db } from "./db";
 
@@ -30,4 +30,35 @@ export function ownedHabit(req: Request, id: string) {
   if (!habit) throw new NotFoundError();
   if (habit.userId !== user.id) throw new ForbiddenError("This habit lives in someone else's burrow. Only its owner can change it.");
   return { user, habit };
+}
+
+export type DayState = "DONE" | "MISSED" | "TODAY" | "REST" | "AHEAD";
+
+/** How one calendar day looks for a habit (week heatmap and month calendar use the same rules). */
+export function dayState(habit: Habit, done: ReadonlySet<ISODate>, day: ISODate, today: ISODate): DayState {
+  if (day > today) return "AHEAD";
+  if (!isScheduled(habit, day)) return "REST";
+  if (done.has(day)) return "DONE";
+  return day === today ? "TODAY" : "MISSED";
+}
+
+/** Habit detail: the view plus the numbers on its pinned notes. */
+export function habitDetail(habit: Habit) {
+  const owner = db.users.find((u) => u.id === habit.userId)!;
+  const today = todayIn(owner.timezone);
+  const done = doneDates(habit.id);
+  let due = 0;
+  let tended = 0;
+  for (let i = 0; i < 30; i++) {
+    const state = dayState(habit, done, addDays(today, -i), today);
+    if (state === "DONE" || state === "MISSED") due++;
+    if (state === "DONE") tended++;
+  }
+  return {
+    ...habitView(habit),
+    today,
+    totalTended: done.size,
+    last30: { done: tended, due },
+    attachmentCount: db.attachments.filter((a) => a.habitId === habit.id).length,
+  };
 }

@@ -48,6 +48,15 @@ describe("api client", () => {
     expect(error.status).toBe(401);
   });
 
+  it("reads the error message of a failed file download (Blob body)", async () => {
+    setAccessToken("fresh");
+    api.defaults.adapter = async (config) =>
+      reply(config, 404, new Blob([JSON.stringify({ message: "That file's body went missing." })], { type: "application/json" }));
+    const error = await api.get("/attachments/x/download", { responseType: "blob" }).catch((e) => e);
+    api.defaults.adapter = fakeServer;
+    expect(error.message).toBe("That file's body went missing.");
+  });
+
   it("does not try to refresh on auth endpoints (wrong password stays a 401)", async () => {
     await api.post("/auth/login").catch(() => {});
     expect(refreshCalls).toBe(0);

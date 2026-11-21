@@ -6,6 +6,13 @@ import { handle } from "@/mock-api/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
+/** GET /habits/:id/attachments: newest first. */
+export const GET = handle(async (req, { params }: Ctx) => {
+  const { habit } = ownedHabit(req, (await params).id);
+  const items = db.attachments.filter((a) => a.habitId === habit.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return Response.json({ items });
+});
+
 /** POST /habits/:id/attachments (multipart field "file"): 400 wrong type, 413 over 5 MB. */
 export const POST = handle(async (req, { params }: Ctx) => {
   const { habit } = ownedHabit(req, (await params).id);
