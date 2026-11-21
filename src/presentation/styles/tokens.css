@@ -1,0 +1,24 @@
+/* Burrow design tokens. Import once in app/globals.css. */
+:root {
+  --paper: #FEF5E4; --card: #FFFDF8; --card-border: #EFE6D4; --inset: #F5F4F1; --note: #FFFCF3;
+  --ink: #1C1917; --ink-2: #3A3430; --ink-3: #4A433E; --muted: #6E665F; --line: #D9D0C1; --line-soft: #E5DED2;
+  --sky: #1F6BFF; --sky-hover: #1550CC; --sky-tint: #E6EEFF; --sky-text: #1F4FCC;
+  --success-tint: #EAF6EC; --success-soft: #E3F3E7; --success-border: #CFE8D5;
+  --danger: #B8431F; --danger-tint: #FBE3DA; --danger-border: #F3D3C6;
+  --lavender-tint: #F1EEFF; --lavender-border: #DDD6FE;
+
+  --health: #E8603C; --health-text: #B8431F; --health-tint: #FBE3DA;
+  --mind: #8B7CF6; --mind-text: #5B4BC4; --mind-tint: #ECE9FE;
+  --learning: #F5B83D; --learning-text: #8A5A00; --learning-tint: #FDF0D2;
+  --fitness: #3FA45B; --fitness-text: #2E7D44; --fitness-tint: #E3F3E7;
+  --custom: #A8714A; --custom-text: #7A4E2F; --custom-tint: #F3E6DA;
+
+  --grass-light: #5DBA74; --grass-dark: #348F4C; --topsoil: #E3B07F; --topsoil-2: #C98B5A;
+  --roots: #A8714A; --fossil: #8A5A3B; --bedrock: #5C3A24; --deep: #4A2E1C; --crystal: #8B7CF6; --hole: #3B2416;
+
+  --radius-control: 10px; --radius-card: 24px; --radius-tile: 28px; --radius-note: 3px;
+  --shadow-note: 0 1px 2px rgba(28,25,23,0.08), 0 14px 22px -12px rgba(28,25,23,0.28);
+  --shadow-pin: inset -3px -3px 0 rgba(0,0,0,0.14), 0 2px 3px rgba(0,0,0,0.25);
+  --shadow-dialog: 0 2px 4px rgba(28,25,23,0.08), 0 32px 64px -24px rgba(28,25,23,0.55);
+  --shadow-btn: inset 0 -2px 0 rgba(0,0,0,0.18), 0 6px 12px -6px rgba(31,107,255,0.45);
+}
