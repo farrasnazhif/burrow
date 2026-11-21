@@ -11,11 +11,16 @@ export const metadata: Metadata = {
   description: "A playful habit tracker. Every day you tend a habit, Wumbo digs a little deeper.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// `modal` is the @modal parallel route: the Plant / Edit dialog opened on top of the current page.
+// It lives at the root so its catch-all covers every URL (dev's strict route matching requires that).
+export default function RootLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${gochi.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          {modal}
+        </Providers>
       </body>
     </html>
   );

@@ -30,17 +30,23 @@ export function currentStreak(habit: Scheduled, done: ReadonlySet<ISODate>, toda
   return streak;
 }
 
-/** Longest run of consecutive scheduled days with a check-in, up to today. */
-export function bestStreak(habit: Scheduled, done: ReadonlySet<ISODate>, today: ISODate): number {
-  let best = 0;
+/** Longest run of consecutive scheduled days with a check-in up to today, and the day it ended (null if none). */
+export function bestRun(habit: Scheduled, done: ReadonlySet<ISODate>, today: ISODate): { length: number; end: ISODate | null } {
+  let best = { length: 0, end: null as ISODate | null };
   let run = 0;
   for (let day = habit.startDate; day <= today; day = addDays(day, 1)) {
     if (!isScheduled(habit, day)) continue;
-    if (done.has(day)) best = Math.max(best, ++run);
-    else if (day !== today) run = 0;
+    if (done.has(day)) {
+      run++;
+      if (run > best.length) best = { length: run, end: day };
+    } else if (day !== today) {
+      run = 0;
+    }
   }
   return best;
 }
+
+export const bestStreak = (habit: Scheduled, done: ReadonlySet<ISODate>, today: ISODate) => bestRun(habit, done, today).length;
 
 export const LAYERS: { layer: Layer; name: string; from: number }[] = [
   { layer: "TOPSOIL", name: "Topsoil", from: 0 },

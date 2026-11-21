@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { addDays, daysBetween, startOfWeek, todayIn, weekday } from "./date";
-import { bestStreak, currentStreak, isDue, layerFor, milestoneCrossed, nextLayer } from "./streak";
+import { bestRun, bestStreak, currentStreak, isDue, layerFor, milestoneCrossed, nextLayer } from "./streak";
 
 const TODAY = "2026-11-20"; // a Friday
 const daily = { startDate: "2026-01-01", schedule: "DAILY" as const, days: [] };
@@ -53,6 +53,11 @@ describe("bestStreak", () => {
   it("finds the longest past run", () => {
     const done = new Set([...lastDays("2026-10-01", 41), ...lastDays(TODAY, 3)]);
     expect(bestStreak(daily, done, TODAY)).toBe(41);
+  });
+  it("remembers when the best run ended", () => {
+    const done = new Set([...lastDays("2026-09-20", 41), ...lastDays(TODAY, 3)]);
+    expect(bestRun(daily, done, TODAY)).toEqual({ length: 41, end: "2026-09-20" });
+    expect(bestRun(daily, new Set(), TODAY)).toEqual({ length: 0, end: null });
   });
   it("counts a run that is still going with today pending", () => {
     expect(bestStreak(daily, lastDays(addDays(TODAY, -1), 12), TODAY)).toBe(12);

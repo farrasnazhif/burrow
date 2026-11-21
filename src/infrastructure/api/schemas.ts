@@ -76,3 +76,42 @@ export const attachmentSchema = z.object({
   size: z.number(),
   createdAt: z.string(),
 }) satisfies z.ZodType<Attachment>;
+
+export const weekCellSchema = z.enum(["DONE", "MISSED", "TODAY", "REST", "AHEAD"]);
+export type WeekCell = z.infer<typeof weekCellSchema>;
+
+export const todayHabitSchema = habitViewSchema.extend({ dueToday: z.boolean(), week: z.array(weekCellSchema).length(7) });
+export type TodayHabit = z.infer<typeof todayHabitSchema>;
+
+export const todaySchema = z.object({
+  date: z.string(),
+  habits: z.array(todayHabitSchema),
+  personalBest: z.object({ days: z.number(), habitName: z.string(), endedOn: z.string() }).nullable(),
+});
+export type Today = z.infer<typeof todaySchema>;
+
+export const checkInResultSchema = z.object({
+  habitId: z.string(),
+  date: z.string(),
+  done: z.boolean(),
+  streak: z.number(),
+  bestStreak: z.number(),
+  layer: z.enum(["TOPSOIL", "ROOTS", "FOSSIL", "CRYSTAL"]),
+  milestone: z.enum(["ROOTS", "FOSSIL", "CRYSTAL"]).nullable(),
+});
+export type CheckInResult = z.infer<typeof checkInResultSchema>;
+
+export const cheerSchema = z.object({ cheers: z.number(), cheered: z.boolean() });
+
+export const feedSchema = z.object({
+  items: z.array(
+    z.object({
+      id: z.string(),
+      text: z.string(),
+      at: z.string(),
+      user: z.object({ username: z.string(), name: z.string(), avatarUrl: z.string().nullable() }),
+      habit: z.object({ id: z.string(), name: z.string(), cheers: z.number(), cheered: z.boolean() }).nullable(),
+    }),
+  ),
+});
+export type FeedItem = z.infer<typeof feedSchema>["items"][number];

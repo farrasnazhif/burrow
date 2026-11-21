@@ -32,3 +32,31 @@ export function formatBytes(bytes: number): string {
   const MB = 1024 * 1024;
   return bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
+
+/** "2 min ago", "1 hour ago", "3 days ago". */
+export function timeAgo(iso: string, now = Date.now()): string {
+  const minutes = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000));
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return plural(hours, "hour") + " ago";
+  return plural(Math.round(hours / 24), "day") + " ago";
+}
+
+/** "2026-11-21" → "Saturday, 21 November" (the date is already the user's calendar day). */
+export function longDate(date: string): string {
+  const d = new Date(`${date}T12:00:00Z`);
+  const part = (opts: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+  return `${part({ weekday: "long" })}, ${part({ day: "numeric" })} ${part({ month: "long" })}`;
+}
+
+/** "2026-09-20" → "September" */
+export function monthName(date: string): string {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+}
+
+/** Morning / Afternoon / Evening for the greeting, in the user's timezone. */
+export function partOfDay(timeZone: string, now = new Date()): string {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone }).format(now));
+  return hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
+}

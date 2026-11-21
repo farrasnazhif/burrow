@@ -1,6 +1,6 @@
 import type { Category, Habit, HabitStatus } from "@/domain/entities";
 import { api } from "./client";
-import { attachmentSchema, habitListSchema, habitViewSchema } from "./schemas";
+import { attachmentSchema, checkInResultSchema, habitListSchema, habitViewSchema, todaySchema } from "./schemas";
 
 export interface HabitListParams {
   q?: string;
@@ -30,5 +30,11 @@ export const habitsApi = {
     const form = new FormData();
     form.append("file", file);
     return attachmentSchema.parse((await api.post(`/habits/${habitId}/attachments`, form)).data);
+  },
+  today: async () => todaySchema.parse((await api.get("/habits/today")).data),
+  /** Tend (done = true) or untend a habit on a calendar day. */
+  checkIn: async (habitId: string, date: string, done: boolean) => {
+    const url = `/habits/${habitId}/check-ins/${date}`;
+    return checkInResultSchema.parse((done ? await api.put(url) : await api.delete(url)).data);
   },
 };

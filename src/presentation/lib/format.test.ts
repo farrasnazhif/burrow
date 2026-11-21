@@ -17,3 +17,19 @@ describe("format", () => {
     expect(streakLabel({ schedule: "DAILY", days: [] }, 0)).toBe("—");
   });
 });
+
+import { longDate, partOfDay, timeAgo } from "./format";
+
+describe("dates", () => {
+  it("formats the greeting date", () => expect(longDate("2026-11-20")).toBe("Friday, 20 November"));
+  it("says how long ago", () => {
+    const now = Date.parse("2026-11-21T12:00:00Z");
+    expect(timeAgo("2026-11-21T11:58:00Z", now)).toBe("2 min ago");
+    expect(timeAgo("2026-11-21T11:00:00Z", now)).toBe("1 hour ago");
+    expect(timeAgo("2026-11-18T12:00:00Z", now)).toBe("3 days ago");
+  });
+  it("greets by the user's local hour", () => {
+    expect(partOfDay("Asia/Jakarta", new Date("2026-11-21T01:00:00Z"))).toBe("Morning"); // 08:00 WIB
+    expect(partOfDay("Asia/Jakarta", new Date("2026-11-21T12:00:00Z"))).toBe("Evening"); // 19:00 WIB
+  });
+});
