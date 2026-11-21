@@ -71,3 +71,8 @@ p {
   white-space: nowrap;
   border: 0;
 }
+
+/* No page scroll behind an open dialog. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

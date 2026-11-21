@@ -1,6 +1,8 @@
 import { todayIn } from "@/domain/date";
+import { ForbiddenError, NotFoundError } from "@/domain/errors";
 import type { Habit } from "@/domain/entities";
 import { bestStreak, currentStreak, layerFor } from "@/domain/streak";
+import { requireUser } from "./auth";
 import { db } from "./db";
 
 export const doneDates = (habitId: string) =>
@@ -19,4 +21,13 @@ export function habitView(habit: Habit) {
     layer: layerFor(streak),
     doneToday: done.has(today),
   };
+}
+
+/** Like the API's HabitOwnerGuard: 404 if the habit doesn't exist, 403 if it isn't yours. */
+export function ownedHabit(req: Request, id: string) {
+  const user = requireUser(req);
+  const habit = db.habits.find((h) => h.id === id);
+  if (!habit) throw new NotFoundError();
+  if (habit.userId !== user.id) throw new ForbiddenError("This habit lives in someone else's burrow. Only its owner can change it.");
+  return { user, habit };
 }

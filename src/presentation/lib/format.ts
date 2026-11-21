@@ -26,3 +26,9 @@ export function streakLabel(habit: Pick<Habit, "schedule" | "days">, streak: num
 }
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/** 2_400_000 → "2.3 MB", 340_000 → "332 KB" (same 1024 base as the 5 MB limit). */
+export function formatBytes(bytes: number): string {
+  const MB = 1024 * 1024;
+  return bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}

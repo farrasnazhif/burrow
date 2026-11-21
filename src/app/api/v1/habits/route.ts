@@ -2,9 +2,10 @@ import { z } from "zod";
 import { ValidationError } from "@/domain/errors";
 import { CATEGORIES } from "@/domain/entities";
 import { requireUser } from "@/mock-api/auth";
-import { db } from "@/mock-api/db";
+import { db, newId } from "@/mock-api/db";
 import { habitView } from "@/mock-api/habits";
-import { handle } from "@/mock-api/http";
+import { CreateHabitBody } from "@/mock-api/habit-body";
+import { handle, parseBody } from "@/mock-api/http";
 
 const ListQuery = z.object({
   q: z.string().trim().default(""),
@@ -43,4 +44,21 @@ export const GET = handle((req) => {
     limit,
     counts,
   });
+});
+
+/** POST /habits: plant a new habit for the signed-in user. */
+export const POST = handle(async (req) => {
+  const user = requireUser(req);
+  const body = await parseBody(req, CreateHabitBody);
+  const habit = {
+    ...body,
+    id: newId(),
+    userId: user.id,
+    days: body.schedule === "DAYS" ? [...new Set(body.days)].sort((a, b) => a - b) : [],
+    visibility: body.visibility ?? user.defaultVisibility,
+    status: "ACTIVE" as const,
+    createdAt: new Date().toISOString(),
+  };
+  db.habits.push(habit);
+  return Response.json(habitView(habit), { status: 201 });
 });

@@ -1,0 +1,127 @@
+.dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 48px 16px;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+}
+.dialog::backdrop {
+  background: rgba(28, 25, 23, 0.45);
+  backdrop-filter: blur(3px);
+}
+.panel {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  animation: rise 0.2s ease;
+  /* Header and footer stay put; only the body scrolls. */
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+/* A <form> wrapping body + footer must pass the column layout through. */
+.panel > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (max-width: 640px) {
+  .dialog {
+    padding: 16px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+.header {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid var(--card-border);
+}
+.heading {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--success-tint);
+  color: var(--fitness-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  cursor: pointer;
+  flex: none;
+}
+.body {
+  padding: 22px 26px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.footer {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--card-border);
+  padding: 16px 26px;
+  background: #fbfaf9;
+  flex-wrap: wrap;
+}
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}

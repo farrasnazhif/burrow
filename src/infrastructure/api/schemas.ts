@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Habit, User } from "@/domain/entities";
+import type { Attachment, Habit, User } from "@/domain/entities";
 import { CATEGORIES } from "@/domain/entities";
 
 // Responses are parsed with these before they reach the UI. `satisfies` keeps them in sync with domain types.
@@ -67,3 +67,12 @@ export const habitListSchema = z.object({
   counts: z.object({ ACTIVE: z.number(), PAUSED: z.number(), ARCHIVED: z.number() }),
 });
 export type HabitList = z.infer<typeof habitListSchema>;
+
+export const attachmentSchema = z.object({
+  id: z.string(),
+  habitId: z.string(),
+  name: z.string(),
+  mimeType: z.string(),
+  size: z.number(),
+  createdAt: z.string(),
+}) satisfies z.ZodType<Attachment>;
