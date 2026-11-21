@@ -31,6 +31,7 @@ export interface User extends UserSettings {
   bio: string;
   city: string;
   avatarUrl: string | null;
+  interests: Category[]; // shown as chips and used by the Neighbors interest filter
   timezone: string;
   createdAt: string; // ISO timestamp
 }
@@ -64,7 +65,6 @@ export interface Attachment {
   name: string;
   mimeType: string;
   size: number; // bytes
-  url: string | null; // null when the file body isn't available (seed data)
   createdAt: string;
 }
 
