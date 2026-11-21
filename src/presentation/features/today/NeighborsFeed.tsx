@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCheer, useFeed } from "@/application/today/hooks";
+import { useCheer, useFeed } from "@/application/social/hooks";
 import { Avatar } from "@/presentation/components/ui/Avatar";
 import { Button } from "@/presentation/components/ui/Button";
 import { Icon } from "@/presentation/components/ui/Icon";

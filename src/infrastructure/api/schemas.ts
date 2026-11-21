@@ -132,3 +132,45 @@ export const calendarSchema = z.object({
 export type Calendar = z.infer<typeof calendarSchema>;
 
 export const attachmentListSchema = z.object({ items: z.array(attachmentSchema) });
+
+export const neighborSchema = z.object({
+  username: z.string(),
+  name: z.string(),
+  city: z.string(),
+  bio: z.string(),
+  avatarUrl: z.string().nullable(),
+  interests: z.array(categorySchema),
+  habitCount: z.number(),
+  deepestDig: z.number(),
+  tendedThisMonth: z.number(),
+  followers: z.number(),
+  following: z.boolean(),
+});
+export type Neighbor = z.infer<typeof neighborSchema>;
+
+export const neighborListSchema = z.object({ items: z.array(neighborSchema), total: z.number(), page: z.number(), limit: z.number() });
+export type NeighborList = z.infer<typeof neighborListSchema>;
+
+export const publicHabitSchema = habitSchema
+  .pick({ id: true, name: true, category: true, schedule: true, days: true, dueTime: true })
+  .extend({ streak: z.number(), doneToday: z.boolean(), week: z.array(weekCellSchema).length(7), cheers: z.number(), cheered: z.boolean() });
+export type PublicHabit = z.infer<typeof publicHabitSchema>;
+
+export const profileSchema = neighborSchema.omit({ following: true }).extend({
+  createdAt: z.string(),
+  allowCheers: z.boolean(),
+  isMe: z.boolean(),
+  following: z.boolean(),
+  habits: z.array(publicHabitSchema),
+  wins: z.array(
+    z.object({
+      id: z.string(),
+      text: z.string(),
+      at: z.string(),
+      habit: z.object({ name: z.string(), category: categorySchema }).nullable(),
+    }),
+  ),
+});
+export type Profile = z.infer<typeof profileSchema>;
+
+export const followStateSchema = z.object({ following: z.boolean(), followers: z.number() });
