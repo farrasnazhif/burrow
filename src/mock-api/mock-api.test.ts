@@ -84,3 +84,31 @@ describe("auth flow", () => {
     expect((await refresh(post(null, { cookie }), ctx)).status).toBe(401);
   });
 });
+
+import { GET as listHabits } from "@/app/api/v1/habits/route";
+
+describe("GET /habits", () => {
+  const asRafi = async (query: string) => {
+    const login = await (await import("@/app/api/v1/auth/login/route")).POST(post({ email: "rafi@student.ac.id", password: DEMO_PASSWORD }), ctx);
+    const { accessToken } = await login.json();
+    return listHabits(new Request(`http://test/api/v1/habits?${query}`, { headers: { authorization: `Bearer ${accessToken}` } }), ctx);
+  };
+
+  it("pages 5 at a time, longest streak first, with status counts", async () => {
+    const body = await (await asRafi("")).json();
+    expect(body.items.length).toBe(5);
+    expect(body.total).toBe(12);
+    expect(body.items[0].name).toBe("Read 10 pages");
+    expect(body.counts).toEqual({ ACTIVE: 10, PAUSED: 1, ARCHIVED: 1 });
+  });
+  it("searches, filters and sorts", async () => {
+    expect((await (await asRafi("q=stretch")).json()).total).toBe(2);
+    expect((await (await asRafi("category=MIND&status=ACTIVE")).json()).total).toBe(1);
+    const page3 = await (await asRafi("sort=name&page=3")).json();
+    expect(page3.items.map((h: { name: string }) => h.name)).toEqual(["Read 10 pages", "Stretch before bed"]);
+  });
+  it("rejects a bad query with 400 and no token with 401", async () => {
+    expect((await asRafi("sort=random")).status).toBe(400);
+    expect((await listHabits(new Request("http://test/api/v1/habits"), ctx)).status).toBe(401);
+  });
+});

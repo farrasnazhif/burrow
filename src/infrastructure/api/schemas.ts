@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { User } from "@/domain/entities";
+import type { Habit, User } from "@/domain/entities";
 import { CATEGORIES } from "@/domain/entities";
 
 // Responses are parsed with these before they reach the UI. `satisfies` keeps them in sync with domain types.
@@ -31,3 +31,39 @@ export const userSchema = z.object({
 
 export const authResponseSchema = z.object({ accessToken: z.string(), user: userSchema });
 export type AuthResponse = z.infer<typeof authResponseSchema>;
+
+export const habitSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  name: z.string(),
+  description: z.string(),
+  category: categorySchema,
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]),
+  schedule: z.enum(["DAILY", "DAYS"]),
+  days: z.array(z.number().int().min(0).max(6)),
+  dueTime: z.string().nullable(),
+  startDate: z.string(),
+  visibility: visibilitySchema,
+  status: z.enum(["ACTIVE", "PAUSED", "ARCHIVED"]),
+  remindDayBefore: z.boolean(),
+  inDailySummary: z.boolean(),
+  createdAt: z.string(),
+}) satisfies z.ZodType<Habit>;
+
+/** A habit as the API returns it: the stored fields plus computed streak numbers. */
+export const habitViewSchema = habitSchema.extend({
+  streak: z.number(),
+  bestStreak: z.number(),
+  layer: z.enum(["TOPSOIL", "ROOTS", "FOSSIL", "CRYSTAL"]),
+  doneToday: z.boolean(),
+});
+export type HabitView = z.infer<typeof habitViewSchema>;
+
+export const habitListSchema = z.object({
+  items: z.array(habitViewSchema),
+  total: z.number(),
+  page: z.number(),
+  limit: z.number(),
+  counts: z.object({ ACTIVE: z.number(), PAUSED: z.number(), ARCHIVED: z.number() }),
+});
+export type HabitList = z.infer<typeof habitListSchema>;
