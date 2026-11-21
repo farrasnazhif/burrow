@@ -23,11 +23,11 @@ export function Field({ id, label, hint, error, children, className }: {
   );
 }
 
-/** aria props to spread on the control inside a Field. */
-export const fieldAria = (id: string, error?: string) => ({
+/** aria props to spread on the control inside a Field. Pass `hasHint` when the Field shows a hint. */
+export const fieldAria = (id: string, error?: string, hasHint = false) => ({
   id,
   "aria-invalid": error ? true : undefined,
-  "aria-describedby": error ? `${id}-error` : `${id}-hint`,
+  "aria-describedby": error ? `${id}-error` : hasHint ? `${id}-hint` : undefined,
 });
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> }) {

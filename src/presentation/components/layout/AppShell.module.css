@@ -1,0 +1,22 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.main {
+  padding-top: 8px;
+  padding-bottom: 48px;
+  flex: 1;
+}
+.center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.message {
+  font-size: 22px;
+  color: var(--ink-2);
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCurrentUser, useLogout } from "@/application/auth/hooks";
 import type { Category } from "@/domain/entities";
 import { CategoryIcon } from "@/presentation/components/illustrations/CategoryIcon";
 import { Wumbo } from "@/presentation/components/illustrations/Wumbo";
@@ -25,11 +26,17 @@ export default function Home() {
   const [on, setOn] = useState(true);
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState("");
+  const user = useCurrentUser();
+  const logout = useLogout();
 
   return (
     <div className={styles.grid}>
       <Card tone="green" radius="tile" className={styles.hero}>
-        <h1 className={styles.title}>Morning, Rafi.</h1>
+        <div className={styles.row}>
+          <h1 className={styles.title}>Morning, {user.name.split(" ")[0]}.</h1>
+          {/* Temporary until Settings (step 12) has the real Log out button. */}
+          <Button variant="secondary" size="sm" onClick={() => logout.mutate()}>Log out</Button>
+        </div>
         <div className={styles.row}>
           <WumboHead mood="sleepy" size={96} />
           <WumboHead mood="happy" size={96} />

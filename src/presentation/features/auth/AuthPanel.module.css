@@ -1,0 +1,79 @@
+.panel {
+  flex: 1 1 520px;
+  min-height: 420px;
+  background: var(--success-tint);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 40px 0;
+  overflow: hidden;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  align-self: flex-start;
+}
+.logo:hover {
+  color: var(--ink);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 460px;
+  margin-top: 40px;
+}
+.title {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.subtitle {
+  font-size: 16px;
+  color: #2e5f3b;
+}
+.scene {
+  position: relative;
+  margin: 24px -40px 0;
+}
+.bubble {
+  position: absolute;
+  top: 4px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 19px;
+  box-shadow: 0 6px 12px -6px rgba(28, 25, 23, 0.25);
+  z-index: 1;
+}
+.login {
+  left: 50%;
+  margin-left: 60px;
+  rotate: 3deg;
+}
+.register {
+  right: 50%;
+  margin-right: 60px;
+  rotate: -3deg;
+}
+
+.fade {
+  animation: fadeIn 0.35s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    animation: none;
+  }
+}

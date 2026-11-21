@@ -24,8 +24,11 @@ export const authApi = {
   login: async (input: LoginInput) => startSession((await api.post("/auth/login", input)).data),
   register: async (input: RegisterInput) => startSession((await api.post("/auth/register", input)).data),
   logout: async () => {
-    await api.post("/auth/logout");
-    setAccessToken(null);
+    try {
+      await api.post("/auth/logout");
+    } finally {
+      setAccessToken(null); // forget the token even if the request failed
+    }
   },
   me: async () => userSchema.parse((await api.get("/users/me")).data),
   /** On page load: trade the refresh cookie for an access token. Resolves false when logged out. */

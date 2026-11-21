@@ -1,0 +1,144 @@
+.form {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: auto 0;
+  animation: slideIn 0.35s ease;
+}
+.wide {
+  max-width: 460px;
+  gap: 14px;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form {
+    animation: none;
+  }
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 15px;
+  color: var(--muted);
+}
+.alert {
+  background: var(--danger-tint);
+  border: 1px solid #f3c2b0;
+  color: #8e3216;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 520px) {
+  .row2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.input {
+  height: 46px;
+}
+.pwWrap {
+  position: relative;
+}
+.pwWrap input {
+  padding-right: 64px;
+}
+.pwToggle {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  height: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--inset);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 24px;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+  line-height: 1.45;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--sky);
+  flex: none;
+}
+.error {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  margin-top: -6px;
+}
+.submit {
+  height: 46px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+.google {
+  width: 100%;
+  height: 46px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.google:hover {
+  color: var(--ink);
+  border-color: #c9bfae;
+}
+.switch {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.switch a {
+  font-weight: 600;
+}
