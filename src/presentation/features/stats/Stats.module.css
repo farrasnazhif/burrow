@@ -1,0 +1,324 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.muted {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Four pinned notes */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding: 12px 6px 6px;
+}
+.g2 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+@media (max-width: 960px) {
+  .g2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cardTitle {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Bar chart */
+.chart {
+  position: relative;
+  height: 240px;
+  display: flex;
+  padding-left: 40px;
+}
+.grid {
+  position: absolute;
+  inset: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.grid div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.grid span {
+  width: 32px;
+  text-align: right;
+}
+.grid i {
+  flex: 1;
+  border-top: 1px solid var(--card-border);
+}
+.grid .dashed {
+  border-top-style: dashed;
+}
+.grid .base {
+  border-top-color: var(--line);
+}
+.bars {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding-left: 8px;
+}
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  outline: none;
+  border-radius: 4px;
+}
+.bar:focus-visible {
+  outline: 2px solid var(--sky);
+}
+.barTrack {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.fill {
+  width: 70%;
+  max-width: 36px;
+  border-radius: 4px 4px 0 0;
+  background: var(--fitness);
+  transition: height 0.35s ease, background 0.15s ease;
+}
+.fill[data-empty] {
+  background: #ede6da;
+}
+.fill[data-hover] {
+  background: #1f6b35;
+}
+.barLabel {
+  height: 24px;
+  display: flex;
+  align-items: flex-end;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.barLabel[data-hover] {
+  font-weight: 700;
+}
+
+/* Category bars */
+.catList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.catList li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.catRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.catName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.catTrack {
+  height: 12px;
+  border-radius: 999px;
+  background: #f3ecdf;
+  overflow: hidden;
+}
+.catTrack div {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* 26-week heatmap: 7 rows, one column per week */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend i {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+.heatScroll {
+  overflow-x: auto;
+}
+.heat {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  grid-auto-flow: column;
+  grid-auto-columns: 14px;
+  gap: 4px;
+  min-width: max-content;
+}
+.heat span {
+  border-radius: 3px;
+}
+
+/* Leaderboard */
+.board {
+  gap: 6px;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--card-border);
+}
+.table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f3ecdf;
+}
+.rateCol {
+  min-width: 160px;
+}
+.boardName {
+  font-weight: 600;
+  color: var(--ink);
+}
+.boardName:hover {
+  color: var(--sky);
+}
+.boardCat {
+  font-size: 12px;
+  font-weight: 600;
+}
+.strong {
+  font-weight: 600;
+}
+.soft {
+  color: var(--ink-3);
+}
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rateTrack {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #f3ecdf;
+  overflow: hidden;
+}
+.rateTrack div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fitness);
+}
+.rate span {
+  font-size: 13px;
+  font-weight: 600;
+  width: 40px;
+  text-align: right;
+}
+
+/* Wumbo noticed note */
+.noticed {
+  align-self: start;
+  margin: 14px 8px 0;
+  padding: 30px 24px 26px !important;
+  gap: 14px !important;
+}
+.noticedBody {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.noticedBody svg {
+  flex: none;
+}
+.noticedBody p {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.facts {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}

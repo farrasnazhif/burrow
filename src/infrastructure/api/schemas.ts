@@ -174,3 +174,43 @@ export const profileSchema = neighborSchema.omit({ following: true }).extend({
 export type Profile = z.infer<typeof profileSchema>;
 
 export const followStateSchema = z.object({ following: z.boolean(), followers: z.number() });
+
+export const statsRangeSchema = z.enum(["week", "month", "year"]);
+export type StatsRange = z.infer<typeof statsRangeSchema>;
+
+export const statsSummarySchema = z.object({
+  range: statsRangeSchema,
+  from: z.string(),
+  to: z.string(),
+  tended: z.number(),
+  done: z.number(),
+  due: z.number(),
+  deepest: z.object({ habitName: z.string(), streak: z.number(), layer: z.enum(["TOPSOIL", "ROOTS", "FOSSIL", "CRYSTAL"]) }).nullable(),
+  habits: z.object({ active: z.number(), paused: z.number(), archived: z.number(), tendedInRange: z.number() }),
+  weekdays: z.array(z.object({ weekday: z.number(), done: z.number(), due: z.number() })),
+});
+export type StatsSummary = z.infer<typeof statsSummarySchema>;
+
+export const statsSeriesSchema = z.object({
+  range: statsRangeSchema,
+  today: z.string(),
+  points: z.array(z.object({ key: z.string(), done: z.number(), due: z.number() })),
+});
+
+export const statsCategoriesSchema = z.object({ items: z.array(z.object({ category: categorySchema, tended: z.number() })) });
+
+export const heatmapSchema = z.object({ weeks: z.number(), joined: z.string(), days: z.array(z.object({ date: z.string(), count: z.number() })) });
+
+export const leaderboardSchema = z.object({
+  items: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      category: categorySchema,
+      streak: z.number(),
+      bestStreak: z.number(),
+      last30: z.object({ done: z.number(), due: z.number() }),
+    }),
+  ),
+});
+export type LeaderboardRow = z.infer<typeof leaderboardSchema>["items"][number];
