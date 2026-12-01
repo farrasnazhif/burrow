@@ -29,8 +29,8 @@ describe("login form", () => {
 describe("safeNext", () => {
   it("only allows same-site paths", () => {
     expect(safeNext("/habits?page=2")).toBe("/habits?page=2");
-    expect(safeNext("//evil.com")).toBe("/");
-    expect(safeNext("https://evil.com")).toBe("/");
-    expect(safeNext(null)).toBe("/");
+    expect(safeNext("//evil.com")).toBe("/today");
+    expect(safeNext("https://evil.com")).toBe("/today");
+    expect(safeNext(null)).toBe("/today");
   });
 });

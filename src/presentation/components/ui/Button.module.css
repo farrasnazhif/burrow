@@ -9,7 +9,9 @@
   cursor: pointer;
   white-space: nowrap;
   border: 1px solid transparent;
-  transition: background 0.15s ease, transform 0.05s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.05s ease;
 }
 .button:active:not(:disabled) {
   transform: translateY(1px);
@@ -46,6 +48,7 @@
 .secondary {
   background: #fff;
   border-color: var(--line-soft);
+  box-shadow: var(--shadow-btn);
   color: var(--ink);
 }
 .secondary:hover:not(:disabled) {

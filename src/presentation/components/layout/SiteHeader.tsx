@@ -9,7 +9,7 @@ import { Icon } from "../ui/Icon";
 import styles from "./SiteHeader.module.css";
 
 const NAV = [
-  { href: "/", label: "Today" },
+  { href: "/today", label: "Today" },
   { href: "/habits", label: "Habits" },
   { href: "/neighbors", label: "Neighbors", also: "/u/" },
   { href: "/stats", label: "Stats" },
@@ -17,7 +17,6 @@ const NAV = [
 ];
 
 function isActive(pathname: string, item: (typeof NAV)[number]) {
-  if (item.href === "/") return pathname === "/";
   return pathname === item.href || pathname.startsWith(`${item.href}/`) || (!!item.also && pathname.startsWith(item.also));
 }
 
@@ -26,7 +25,7 @@ export function SiteHeader({ user }: { user: { name: string; username: string; a
   return (
     <header className={`container ${styles.header}`}>
       <div className={styles.left}>
-        <Link href="/" className={styles.logo}>
+        <Link href="/today" className={styles.logo}>
           <LogoMark />
           burrow
         </Link>

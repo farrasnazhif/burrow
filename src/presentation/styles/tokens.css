@@ -1,24 +1,67 @@
 /* Burrow design tokens. Import once in app/globals.css. */
 :root {
-  --paper: #FEF5E4; --card: #FFFDF8; --card-border: #EFE6D4; --inset: #F5F4F1; --note: #FFFCF3;
-  --ink: #1C1917; --ink-2: #3A3430; --ink-3: #4A433E; --muted: #6E665F; --line: #D9D0C1; --line-soft: #E5DED2;
-  --sky: #1F6BFF; --sky-hover: #1550CC; --sky-tint: #E6EEFF; --sky-text: #1F4FCC;
-  --success-tint: #EAF6EC; --success-soft: #E3F3E7; --success-border: #CFE8D5;
-  --danger: #B8431F; --danger-tint: #FBE3DA; --danger-border: #F3D3C6;
-  --lavender-tint: #F1EEFF; --lavender-border: #DDD6FE;
+  --paper: #fef5e4;
+  --card: #fffdf8;
+  --card-border: #efe6d4;
+  --inset: #f5f4f1;
+  --note: #fffcf3;
+  --ink: #1c1917;
+  --ink-2: #3a3430;
+  --ink-3: #4a433e;
+  --muted: #6e665f;
+  --line: #d9d0c1;
+  --line-soft: #e5ded2;
+  --sky: #1f6bff;
+  --sky-hover: #1550cc;
+  --sky-tint: #e6eeff;
+  --sky-text: #1f4fcc;
+  --success-tint: #eaf6ec;
+  --success-soft: #e3f3e7;
+  --success-border: #cfe8d5;
+  --danger: #b8431f;
+  --danger-tint: #fbe3da;
+  --danger-border: #f3d3c6;
+  --lavender-tint: #f1eeff;
+  --lavender-border: #ddd6fe;
 
-  --health: #E8603C; --health-text: #B8431F; --health-tint: #FBE3DA;
-  --mind: #8B7CF6; --mind-text: #5B4BC4; --mind-tint: #ECE9FE;
-  --learning: #F5B83D; --learning-text: #8A5A00; --learning-tint: #FDF0D2;
-  --fitness: #3FA45B; --fitness-text: #2E7D44; --fitness-tint: #E3F3E7;
-  --custom: #A8714A; --custom-text: #7A4E2F; --custom-tint: #F3E6DA;
+  --health: #e8603c;
+  --health-text: #b8431f;
+  --health-tint: #fbe3da;
+  --mind: #8b7cf6;
+  --mind-text: #5b4bc4;
+  --mind-tint: #ece9fe;
+  --learning: #f5b83d;
+  --learning-text: #8a5a00;
+  --learning-tint: #fdf0d2;
+  --fitness: #3fa45b;
+  --fitness-text: #2e7d44;
+  --fitness-tint: #e3f3e7;
+  --custom: #a8714a;
+  --custom-text: #7a4e2f;
+  --custom-tint: #f3e6da;
 
-  --grass-light: #5DBA74; --grass-dark: #348F4C; --topsoil: #E3B07F; --topsoil-2: #C98B5A;
-  --roots: #A8714A; --fossil: #8A5A3B; --bedrock: #5C3A24; --deep: #4A2E1C; --crystal: #8B7CF6; --hole: #3B2416;
+  --grass-light: #5dba74;
+  --grass-dark: #348f4c;
+  --topsoil: #e3b07f;
+  --topsoil-2: #c98b5a;
+  --roots: #a8714a;
+  --fossil: #8a5a3b;
+  --bedrock: #5c3a24;
+  --deep: #4a2e1c;
+  --crystal: #8b7cf6;
+  --hole: #3b2416;
 
-  --radius-control: 10px; --radius-card: 24px; --radius-tile: 28px; --radius-note: 3px;
-  --shadow-note: 0 1px 2px rgba(28,25,23,0.08), 0 14px 22px -12px rgba(28,25,23,0.28);
-  --shadow-pin: inset -3px -3px 0 rgba(0,0,0,0.14), 0 2px 3px rgba(0,0,0,0.25);
-  --shadow-dialog: 0 2px 4px rgba(28,25,23,0.08), 0 32px 64px -24px rgba(28,25,23,0.55);
-  --shadow-btn: inset 0 -2px 0 rgba(0,0,0,0.18), 0 6px 12px -6px rgba(31,107,255,0.45);
+  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-tile: 28px;
+  --radius-note: 3px;
+  --shadow-note:
+    0 1px 2px rgba(28, 25, 23, 0.08), 0 14px 22px -12px rgba(28, 25, 23, 0.28);
+  --shadow-pin:
+    inset -3px -3px 0 rgba(0, 0, 0, 0.14), 0 2px 3px rgba(0, 0, 0, 0.25);
+  --shadow-dialog:
+    0 2px 4px rgba(28, 25, 23, 0.08), 0 32px 64px -24px rgba(28, 25, 23, 0.55);
+  --shadow-btn:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 6px 12px -6px rgba(31, 107, 255, 0.45);
+  --shadow-btn: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
 }

@@ -1,0 +1,146 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header and hero share one centered column (1048px, 20px sides), so their edges line up. */
+.headerInner,
+.hero {
+  width: 100%;
+  max-width: 1048px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Header: sticky 78px bar in the page color with a hairline underneath. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--card-border);
+}
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 78px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.logo:hover {
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+/* Same shape as the blue button (no border, pressed bottom edge, soft glow), only white. */
+/* .white {
+  border-color: transparent;
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 6px 12px -6px rgba(28, 25, 23, 0.3);
+}
+.white:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--card);
+} */
+
+/* Hero: everything centered, then the product card. */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+.title {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.lead {
+  margin-top: 20px;
+  max-width: 600px;
+  font-size: 18px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.heroCta {
+  margin-top: 28px;
+  height: 50px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.promise {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.stage {
+  width: 100%;
+  margin-top: 56px;
+}
+/* Product card: a faint brown-tinted tray, with the app set inside it on a soft layered shadow. */
+.frame {
+  width: 100%;
+  padding: 8px;
+  background: rgba(68, 25, 6, 0.04);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+}
+.screen {
+  background: var(--paper);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    rgba(68, 25, 6, 0.04) 0 0.97px 0.97px 0.49px,
+    rgba(68, 25, 6, 0.04) 0 2.92px 2.92px 1.46px,
+    rgba(68, 25, 6, 0.04) 0 5.83px 5.83px -2.92px,
+    rgba(68, 25, 6, 0.04) 0 11.67px 11.67px -5.83px,
+    rgba(68, 25, 6, 0.04) 0 23.33px 23.33px -11.67px;
+}
+.frameBody {
+  padding: 24px;
+}
+
+@media (max-width: 960px) {
+  .title {
+    font-size: 48px;
+  }
+  /* The stacked bento gets very tall on small screens; crop it like a screenshot. */
+  .frameBody {
+    max-height: 640px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 560px) {
+  /* .login {
+    display: none;
+  } */
+  .title {
+    font-size: 40px;
+  }
+  .frameBody {
+    padding: 14px;
+  }
+}

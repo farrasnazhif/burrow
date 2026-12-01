@@ -16,3 +16,13 @@ describe("attachmentError", () => {
     expect(attachmentError({ name: "scan.pdf", type: "application/pdf", size: 11.8 * MB })).toEqual({ status: 413, message: TOO_BIG });
   });
 });
+
+import { avatarError, AVATAR_TOO_BIG, AVATAR_WRONG_TYPE } from "./attachments";
+
+describe("avatarError", () => {
+  it("takes JPG/PNG/WebP up to 2 MB, no PDFs", () => {
+    expect(avatarError({ name: "me.webp", type: "image/webp", size: MB })).toBeNull();
+    expect(avatarError({ name: "cv.pdf", type: "application/pdf", size: MB })).toEqual({ status: 400, message: AVATAR_WRONG_TYPE });
+    expect(avatarError({ name: "holiday.jpg", type: "image/jpeg", size: 6.2 * MB })).toEqual({ status: 413, message: AVATAR_TOO_BIG });
+  });
+});

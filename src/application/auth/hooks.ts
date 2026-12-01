@@ -59,5 +59,5 @@ export function useLogout() {
 
 /** Only follow same-site paths after login (no open redirects to other domains). */
 export function safeNext(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/today";
 }
