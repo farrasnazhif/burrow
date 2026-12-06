@@ -5,5 +5,5 @@ import { handle } from "@/mock-api/http";
 // shortcut: the dummy skips Google and signs in as the demo user Rafi.
 export const GET = handle(() => {
   const { setCookie } = issueSession("user-rafi", false);
-  return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": setCookie } });
+  return new Response(null, { status: 302, headers: { Location: "/today", "Set-Cookie": setCookie } });
 });
