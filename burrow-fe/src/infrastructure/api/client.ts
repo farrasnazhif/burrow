@@ -1,8 +1,8 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { DomainError } from "@/domain/errors";
 
-/** "/api/v1" hits the dummy API inside Next. Set NEXT_PUBLIC_API_URL=http://localhost:8080/api/v1 for the real one. */
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
+/** The Burrow API (../burrow-be). Override with NEXT_PUBLIC_API_URL. */
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080/api/v1";
 
 /** Every failed request becomes an ApiError, so the UI can check `error.status === 403` etc. */
 export class ApiError extends DomainError {

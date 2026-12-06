@@ -2,10 +2,27 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "burrow-api",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [
+        "run",
+        "--cwd",
+        "burrow-be",
+        "start:dev"
+      ],
+      "port": 8080
+    },
+    {
       "name": "burrow-dev",
       "runtimeExecutable": "bun",
-      "runtimeArgs": ["--cwd", "burrow-fe", "run", "dev"],
-      "port": 3000
+      "runtimeArgs": [
+        "run",
+        "--cwd",
+        "burrow-fe",
+        "dev"
+      ],
+      "port": 3000,
+      "autoPort": false
     }
   ]
 }
