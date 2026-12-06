@@ -1,7 +1,12 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import {
+  BadRequestException,
+  INestApplication,
+  ValidationPipe,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
+import { HttpErrorFilter } from './common/http-error.filter';
 
 /** Everything main.ts sets up on the app. The e2e tests call it too, so they test the same pipeline. */
 export function configureApp(app: INestApplication): void {
@@ -23,6 +28,14 @@ export function configureApp(app: INestApplication): void {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
+      // Report only the first problem, with the field it belongs to, like the web app's forms expect.
+      exceptionFactory: ([first]) =>
+        new BadRequestException({
+          message: Object.values(first.constraints ?? {})[0],
+          field: first.property,
+        }),
     }),
   );
+  // Every error leaves as { statusCode, message, field? }.
+  app.useGlobalFilters(new HttpErrorFilter());
 }
