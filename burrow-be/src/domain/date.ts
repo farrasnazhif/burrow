@@ -33,3 +33,25 @@ export function todayIn(timeZone = 'Asia/Jakarta', now = new Date()): ISODate {
     day: '2-digit',
   }).format(now);
 }
+
+/** The user's local date and minutes since midnight, for "send at 08:00 their time". */
+export function clockIn(
+  timeZone: string,
+  now = new Date(),
+): { date: ISODate; minutes: number } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)!.value;
+  return {
+    date: `${part('year')}-${part('month')}-${part('day')}`,
+    minutes: Number(part('hour')) * 60 + Number(part('minute')),
+  };
+}

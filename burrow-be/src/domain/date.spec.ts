@@ -1,4 +1,11 @@
-import { addDays, daysBetween, startOfWeek, todayIn, weekday } from './date';
+import {
+  addDays,
+  clockIn,
+  daysBetween,
+  startOfWeek,
+  todayIn,
+  weekday,
+} from './date';
 
 describe('date helpers', () => {
   it('handles weekdays Monday-first', () => {
@@ -18,5 +25,12 @@ describe('date helpers', () => {
     expect(todayIn('Asia/Jakarta', new Date('2026-11-20T20:00:00Z'))).toBe(
       '2026-11-21',
     );
+  });
+
+  it("reads the clock in the user's timezone", () => {
+    expect(clockIn('Asia/Jakarta', new Date('2026-11-20T17:30:00Z'))).toEqual({
+      date: '2026-11-21',
+      minutes: 30, // 00:30 the next day
+    });
   });
 });

@@ -6,6 +6,7 @@ import {
   type Milestone,
 } from '../domain/streak';
 import type { Habit } from '../generated/prisma/client';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { dbDate, habitFields, habitView, isoDate } from './habit.view';
 import { HabitsService } from './habits.service';
@@ -29,6 +30,7 @@ export class CheckInsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly habits: HabitsService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   /** Tend (done = true) or untend a habit on a day. Both are idempotent: doing it twice changes nothing. */
@@ -62,7 +64,9 @@ export class CheckInsService {
     }
 
     const view = habitView(habit, await this.habits.doneDates(habit.id), today);
-    // shortcut: step 11 sends the milestone email here.
+    const milestone = milestoneCrossed(before, view.streak);
+    // Not awaited: a slow or down mail server never holds up the tend.
+    if (milestone) void this.notifications.milestone(habit, milestone);
     return {
       habitId: habit.id,
       date,
@@ -70,7 +74,7 @@ export class CheckInsService {
       streak: view.streak,
       bestStreak: view.bestStreak,
       layer: view.layer,
-      milestone: milestoneCrossed(before, view.streak),
+      milestone,
     };
   }
 }
