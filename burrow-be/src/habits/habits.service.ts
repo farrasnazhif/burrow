@@ -2,8 +2,8 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { addDays, todayIn, type ISODate } from '../domain/date';
-import { dayState } from '../domain/streak';
+import { addDays, startOfWeek, todayIn, type ISODate } from '../domain/date';
+import { bestRun, dayState, isDue } from '../domain/streak';
 import type { Habit, Prisma } from '../generated/prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import type { CreateHabitDto } from './dto/create-habit.dto';
@@ -113,6 +113,73 @@ export class HabitsService {
     };
   }
 
+  /**
+   * GET /habits/today: everything the dashboard needs in one call. Each active habit comes with
+   * `dueToday` and 7 week cells (Mon–Sun): DONE · MISSED · TODAY (due, not yet) · REST · AHEAD.
+   */
+  async today(userId: string) {
+    const [today, habits] = await Promise.all([
+      this.todayFor(userId),
+      this.prisma.habit.findMany({
+        where: { userId },
+        include: { checkIns: { select: { date: true } } },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      }),
+    ]);
+    const monday = startOfWeek(today);
+    const withDone = habits.map((habit) => ({
+      habit,
+      fields: habitFields(habit),
+      done: this.doneSet(habit.checkIns),
+    }));
+
+    const active = withDone
+      .filter(({ habit }) => habit.status === 'ACTIVE')
+      .map(({ habit, fields, done }) => ({
+        ...habitView(habit, done, today),
+        dueToday: isDue(fields, today),
+        week: Array.from({ length: 7 }, (_, i) =>
+          dayState(fields, done, addDays(monday, i), today),
+        ),
+      }));
+
+    // Personal best across every habit, including paused and archived ones.
+    let personalBest: {
+      days: number;
+      habitName: string;
+      endedOn: ISODate;
+    } | null = null;
+    for (const { habit, fields, done } of withDone) {
+      const run = bestRun(fields, done, today);
+      if (run.end && run.length > (personalBest?.days ?? 0)) {
+        personalBest = {
+          days: run.length,
+          habitName: habit.name,
+          endedOn: run.end,
+        };
+      }
+    }
+
+    return { date: today, habits: active, personalBest };
+  }
+
+  /** GET /habits/:id/calendar?month=YYYY-MM: one state per day of the month (this month by default). */
+  async calendar(habit: Habit, month?: string) {
+    const [today, done] = await Promise.all([
+      this.todayFor(habit.userId),
+      this.doneDates(habit.id),
+    ]);
+    const shown = month ?? today.slice(0, 7);
+    const [year, m] = shown.split('-').map(Number);
+    const length = new Date(Date.UTC(year, m, 0)).getUTCDate(); // day 0 of next month = last day of this one
+    const fields = habitFields(habit);
+    const days = Array.from({ length }, (_, i) => {
+      const date = `${shown}-${String(i + 1).padStart(2, '0')}`;
+      return { date, state: dayState(fields, done, date, today) };
+    });
+    return { month: shown, days };
+  }
+
   async update(habit: Habit, dto: UpdateHabitDto): Promise<HabitView> {
     const schedule = dto.schedule ?? habit.schedule;
     const days = normalizeDays(schedule, dto.days ?? habit.days);
@@ -156,7 +223,8 @@ export class HabitsService {
     return { deleted: true };
   }
 
-  private async todayFor(userId: string): Promise<ISODate> {
+  /** Today's date where the user lives. */
+  async todayFor(userId: string): Promise<ISODate> {
     const { timezone } = await this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
       select: { timezone: true },
@@ -164,7 +232,8 @@ export class HabitsService {
     return todayIn(timezone);
   }
 
-  private async doneDates(habitId: string): Promise<Set<ISODate>> {
+  /** Every day this habit was tended. */
+  async doneDates(habitId: string): Promise<Set<ISODate>> {
     const checkIns = await this.prisma.checkIn.findMany({
       where: { habitId },
       select: { date: true },

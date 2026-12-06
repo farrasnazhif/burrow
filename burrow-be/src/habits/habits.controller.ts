@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser, type AuthUser } from '../auth/current-user.decorator';
 import type { Habit } from '../generated/prisma/client';
+import { CalendarQuery } from './dto/calendar.query';
 import { CreateHabitDto } from './dto/create-habit.dto';
 import { ListHabitsQuery } from './dto/list-habits.query';
 import { UpdateHabitDto } from './dto/update-habit.dto';
@@ -30,6 +31,19 @@ export class HabitsController {
   @Post()
   create(@CurrentUser() user: AuthUser, @Body() dto: CreateHabitDto) {
     return this.habits.create(user.id, dto);
+  }
+
+  /** GET /habits/today: the dashboard. Declared before :id, or Express would treat "today" as an id. */
+  @Get('today')
+  today(@CurrentUser() user: AuthUser) {
+    return this.habits.today(user.id);
+  }
+
+  /** GET /habits/:id/calendar?month=YYYY-MM: owner only. */
+  @UseGuards(HabitOwnerGuard)
+  @Get(':id/calendar')
+  calendar(@OwnedHabit() habit: Habit, @Query() query: CalendarQuery) {
+    return this.habits.calendar(habit, query.month);
   }
 
   /** GET /habits/:id: owner only. */
