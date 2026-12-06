@@ -101,3 +101,18 @@ export function milestoneCrossed(
   const layer = layerFor(after);
   return layer !== 'TOPSOIL' && layer !== layerFor(before) ? layer : null;
 }
+
+export type DayState = 'DONE' | 'MISSED' | 'TODAY' | 'REST' | 'AHEAD';
+
+/** How one calendar day looks for a habit (the week strip, the month calendar and the 30-day numbers use it). */
+export function dayState(
+  habit: Scheduled,
+  done: ReadonlySet<ISODate>,
+  day: ISODate,
+  today: ISODate,
+): DayState {
+  if (day > today) return 'AHEAD';
+  if (!isScheduled(habit, day)) return 'REST';
+  if (done.has(day)) return 'DONE';
+  return day === today ? 'TODAY' : 'MISSED';
+}

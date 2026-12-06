@@ -1,6 +1,7 @@
 import { addDays } from './date';
 import {
   bestRun,
+  dayState,
   bestStreak,
   currentStreak,
   isDue,
@@ -122,5 +123,16 @@ describe('layers and milestones', () => {
     expect(milestoneCrossed(99, 100)).toBe('CRYSTAL');
     expect(milestoneCrossed(30, 31)).toBeNull();
     expect(milestoneCrossed(30, 29)).toBeNull(); // untending never celebrates
+  });
+});
+
+describe('dayState', () => {
+  const done = new Set(['2026-11-18', '2026-11-20']);
+  it('labels each day of a Mon/Wed/Fri habit', () => {
+    expect(dayState(monWedFri, done, '2026-11-18', TODAY)).toBe('DONE'); // Wed, tended
+    expect(dayState(monWedFri, done, '2026-11-16', TODAY)).toBe('MISSED'); // Mon, not tended
+    expect(dayState(monWedFri, done, '2026-11-19', TODAY)).toBe('REST'); // Thu, off schedule
+    expect(dayState(monWedFri, new Set(), TODAY, TODAY)).toBe('TODAY'); // still pending
+    expect(dayState(monWedFri, done, '2026-11-23', TODAY)).toBe('AHEAD'); // future
   });
 });
