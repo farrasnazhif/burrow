@@ -1,4 +1,4 @@
-// Copied from burrow-fe/src/domain/date.ts so both sides agree on what "today" is.
+// Copied from burrow-fe/src/domain/date.ts so the web app and the API agree on what "today" is.
 
 /** A calendar day in the user's timezone, e.g. "2026-11-21". Compares correctly as a string. */
 export type ISODate = string;
