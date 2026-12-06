@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   Post,
   Req,
@@ -13,6 +14,8 @@ import type { CookieOptions, Request, Response } from 'express';
 import { AuthService, type Session } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { GoogleAuthGuard } from './google/google-auth.guard';
+import type { GoogleProfile } from './google/google.strategy';
 import { Public } from './public.decorator';
 
 export const REFRESH_COOKIE = 'burrow_refresh';
@@ -64,12 +67,38 @@ export class AuthController {
     res.clearCookie(REFRESH_COOKIE, this.cookieOptions());
   }
 
+  /** GET /auth/google: the guard redirects the browser to Google's consent screen. */
+  @UseGuards(GoogleAuthGuard)
+  @Get('google')
+  google() {}
+
+  /**
+   * GET /auth/google/callback: Google sends the browser back here. We set the refresh cookie and
+   * redirect to the web app, which trades the cookie for an access token on load.
+   */
+  @UseGuards(GoogleAuthGuard)
+  @Get('google/callback')
+  async googleCallback(
+    @Req() req: Request & { user: GoogleProfile | null },
+    @Res() res: Response,
+  ) {
+    const web = this.config.getOrThrow<string>('WEB_ORIGIN');
+    const session = req.user && (await this.auth.loginWithGoogle(req.user));
+    if (!session) return res.redirect(`${web}/login`);
+    this.setRefreshCookie(res, session);
+    res.redirect(`${web}/today`);
+  }
+
   private send(res: Response, session: Session) {
+    this.setRefreshCookie(res, session);
+    return { accessToken: session.accessToken, user: session.user };
+  }
+
+  private setRefreshCookie(res: Response, session: Session) {
     res.cookie(REFRESH_COOKIE, session.refreshToken, {
       ...this.cookieOptions(),
       maxAge: session.refreshMaxAgeMs,
     });
-    return { accessToken: session.accessToken, user: session.user };
   }
 
   // httpOnly: page scripts can't read it. Path: the browser only sends it to /auth routes.
