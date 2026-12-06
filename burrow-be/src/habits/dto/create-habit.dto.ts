@@ -29,15 +29,15 @@ const trim = ({ value }: { value: unknown }) =>
 // Left-out fields get the database defaults (MEDIUM, DAILY, reminders on); visibility follows the user's setting.
 export class CreateHabitDto {
   @Transform(trim)
-  @IsString({ message: 'Give your habit a name.' })
   @MinLength(1, { message: 'Give your habit a name.' })
   @MaxLength(60, { message: 'Keep it under 60 characters.' })
+  @IsString({ message: 'Give your habit a name.' })
   name: string;
 
   @Optional()
   @Transform(trim)
-  @IsString()
   @MaxLength(500, { message: 'Keep the description under 500 characters.' })
+  @IsString()
   description?: string;
 
   @IsIn(Object.values(Category), { message: 'Pick a category.' })

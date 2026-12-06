@@ -7,6 +7,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
+import { PrismaService } from '../prisma/prisma.service';
 import type { AuthRequest } from './current-user.decorator';
 import { IS_PUBLIC } from './public.decorator';
 
@@ -22,6 +23,7 @@ export class JwtAuthGuard implements CanActivate {
     private readonly reflector: Reflector,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    private readonly prisma: PrismaService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -40,6 +42,9 @@ export class JwtAuthGuard implements CanActivate {
       const payload = await this.jwt.verifyAsync<AccessPayload>(token, {
         secret: this.config.getOrThrow<string>('JWT_ACCESS_SECRET'),
       });
+      // A deleted account's token is still signed for up to 15 minutes; refuse it now.
+      if ((await this.prisma.user.count({ where: { id: payload.sub } })) === 0)
+        throw new Error('account deleted');
       req.user = { id: payload.sub, username: payload.username };
       return true;
     } catch {
