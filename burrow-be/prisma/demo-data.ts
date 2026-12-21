@@ -13,7 +13,7 @@ import type {
   Visibility,
 } from '../src/generated/prisma/client';
 
-/** Every seeded account logs in with this password, e.g. rafi@student.ac.id / burrow123. */
+/** Every seeded account logs in with this password, e.g. farras@student.ac.id / burrow123. */
 export const DEMO_PASSWORD = 'burrow123';
 
 interface HabitSpec {
@@ -45,8 +45,8 @@ interface PersonSpec {
 }
 
 const RAFI: PersonSpec = {
-  username: 'rafi',
-  name: 'Rafi Pratama',
+  username: 'farras',
+  name: 'Farras Nazhif',
   city: 'Jakarta',
   bio: "Informatics student. Reading more, scrolling less. Wumbo's biggest fan.",
   interests: ['HEALTH', 'LEARNING'],
@@ -547,8 +547,8 @@ export async function seedDemo(
       data: {
         id: userId,
         email:
-          person.username === 'rafi'
-            ? 'rafi@student.ac.id'
+          person.username === 'farras'
+            ? 'farras@student.ac.id'
             : `${person.username}@burrow.local`,
         username: person.username,
         name: person.name,
@@ -602,11 +602,11 @@ export async function seedDemo(
     followingId: `user-${b}`,
   });
   follows.push(
-    follow('rafi', 'nadia'),
-    follow('rafi', 'bima'),
-    follow('nadia', 'rafi'),
-    follow('bima', 'rafi'),
-    follow('sari', 'rafi'),
+    follow('farras', 'nadia'),
+    follow('farras', 'bima'),
+    follow('nadia', 'farras'),
+    follow('bima', 'farras'),
+    follow('sari', 'farras'),
   );
 
   const cheer = (user: string, habitId: string) => ({
@@ -614,10 +614,10 @@ export async function seedDemo(
     habitId,
   });
   cheers.push(
-    cheer('nadia', 'rafi-2'),
-    cheer('bima', 'rafi-2'),
-    cheer('nadia', 'rafi-1'),
-    cheer('sari', 'rafi-6'),
+    cheer('nadia', 'farras-2'),
+    cheer('bima', 'farras-2'),
+    cheer('nadia', 'farras-1'),
+    cheer('sari', 'farras-6'),
   );
 
   await prisma.habit.createMany({ data: habits });
@@ -697,18 +697,18 @@ export async function seedDemo(
       body: PLACEHOLDER_PDF,
     },
   ];
-  await mkdir(join(uploadDir, 'attachments', 'rafi-2'), { recursive: true });
+  await mkdir(join(uploadDir, 'attachments', 'farras-2'), { recursive: true });
   for (const f of files) {
     const path = join(
       'attachments',
-      'rafi-2',
+      'farras-2',
       `${f.id}${f.mimeType === 'application/pdf' ? '.pdf' : '.jpg'}`,
     );
     await writeFile(join(uploadDir, path), f.body);
     await prisma.attachment.create({
       data: {
         id: f.id,
-        habitId: 'rafi-2',
+        habitId: 'farras-2',
         name: f.name,
         mimeType: f.mimeType,
         size: f.size,

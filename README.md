@@ -206,7 +206,7 @@ bun install
 bun dev                    # http://localhost:3000
 ```
 
-Demo login: `rafi@student.ac.id` / `burrow123`. Every seeded neighbor (for example `nadia@burrow.local`) uses the same password. Emails arrive in Mailpit at http://localhost:8025.
+Demo login: `farras@student.ac.id` / `burrow123`. Every seeded neighbor (for example `nadia@burrow.local`) uses the same password. Emails arrive in Mailpit at http://localhost:8025.
 
 ## Tests
 

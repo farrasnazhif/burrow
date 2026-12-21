@@ -11,7 +11,7 @@ const prisma = new PrismaClient({
 void seedDemo(prisma, process.env.UPLOAD_DIR ?? './uploads')
   .then(() =>
     console.log(
-      'Seeded the demo burrow. Log in as rafi@student.ac.id / burrow123.',
+      'Seeded the demo burrow. Log in as farras@student.ac.id / burrow123.',
     ),
   )
   .finally(() => prisma.$disconnect());

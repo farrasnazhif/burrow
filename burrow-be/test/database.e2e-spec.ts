@@ -24,15 +24,15 @@ describe('Database and demo seed (e2e)', () => {
     await app.close();
   });
 
-  it('seeds Rafi with his 12 habits', async () => {
-    const rafi = await prisma.user.findUniqueOrThrow({
-      where: { email: 'rafi@student.ac.id' },
+  it('seeds Farras with 12 habits', async () => {
+    const farras = await prisma.user.findUniqueOrThrow({
+      where: { email: 'farras@student.ac.id' },
       include: { habits: true },
     });
 
-    expect(rafi.username).toBe('rafi');
-    expect(rafi.habits).toHaveLength(12);
-    expect(rafi.passwordHash).toMatch(/^\$2[aby]\$10\$/); // bcrypt, cost 10
+    expect(farras.username).toBe('farras');
+    expect(farras.habits).toHaveLength(12);
+    expect(farras.passwordHash).toMatch(/^\$2[aby]\$10\$/); // bcrypt, cost 10
   });
 
   it('seeds nine neighbors who show up in Neighbors, and hides the ghost accounts', async () => {
@@ -43,7 +43,7 @@ describe('Database and demo seed (e2e)', () => {
       where: { id: { startsWith: 'ghost-' } },
     });
 
-    expect(visible).toBe(10); // Rafi + 9 neighbors
+    expect(visible).toBe(10); // Farras + 9 neighbors
     expect(
       ghosts.every((g) => !g.showInNeighbors && g.passwordHash === null),
     ).toBe(true);
@@ -53,10 +53,10 @@ describe('Database and demo seed (e2e)', () => {
     const today = new Date(`${todayIn('Asia/Jakarta')}T00:00:00Z`);
 
     const drink = await prisma.checkIn.findUnique({
-      where: { habitId_date: { habitId: 'rafi-6', date: today } },
+      where: { habitId_date: { habitId: 'farras-6', date: today } },
     });
     const stretch = await prisma.checkIn.findUnique({
-      where: { habitId_date: { habitId: 'rafi-1', date: today } },
+      where: { habitId_date: { habitId: 'farras-1', date: today } },
     });
 
     expect(drink).not.toBeNull(); // "Drink 8 glasses" is done today
@@ -65,7 +65,7 @@ describe('Database and demo seed (e2e)', () => {
 
   it('writes the seeded attachment files to the upload folder', async () => {
     const attachments = await prisma.attachment.findMany({
-      where: { habitId: 'rafi-2' },
+      where: { habitId: 'farras-2' },
     });
 
     expect(attachments).toHaveLength(3);

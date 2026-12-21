@@ -11,7 +11,7 @@ bun install
 cp .env.example .env      # then set real JWT secrets (and Google keys, optional)
 docker compose up -d      # Postgres (dev :5432, test :5434) and Mailpit (:1025, inbox at :8025)
 bunx prisma migrate dev   # create the tables
-bunx prisma db seed       # demo burrow: log in as rafi@student.ac.id / burrow123
+bunx prisma db seed       # demo burrow: log in as farras@student.ac.id / burrow123
 bun run start:dev
 ```
 
