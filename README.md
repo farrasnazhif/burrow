@@ -34,6 +34,74 @@ burrow/
 └─ burrow-fe/   Next.js web app at http://localhost:3000
 ```
 
+## Architecture
+
+The web app and the API are separate apps that talk over HTTP and JSON. The frontend follows clean architecture: its dependencies point inward, and components never call axios themselves. The backend has one NestJS module per feature (auth, users, habits, attachments, social, stats, notifications). Each module has a controller, a service, DTOs and guards. The streak rules are pure TypeScript, and the same file lives on both sides (`domain/streak.ts`) so both always compute the same streak.
+
+```mermaid
+flowchart TB
+  subgraph FE["burrow-fe · Next.js :3000"]
+    direction TB
+    APP["app/<br/>thin routes"] --> PRES["presentation/<br/>components"]
+    PRES --> APPL["application/<br/>React Query hooks"]
+    APPL --> INFRA["infrastructure/api<br/>axios + zod parsing"]
+    APPL -.-> DOMF["domain/<br/>streak and date rules"]
+  end
+
+  subgraph BE["burrow-be · NestJS :8080 /api/v1"]
+    direction TB
+    JWT["JwtAuthGuard<br/>valid access token? (or @Public)"] --> OWN["HabitOwnerGuard<br/>is it your habit?"]
+    OWN --> VAL["ValidationPipe<br/>DTO checks"]
+    VAL --> CTRL["Controller"] --> SVC["Service"]
+    SVC -.-> DOMB["domain/<br/>streak and date rules"]
+    SVC --> PRISMA["PrismaService"]
+    JWT -- 401 --> ERR["HttpErrorFilter<br/>{ statusCode, message, field }"]
+    OWN -- "404 / 403" --> ERR
+    VAL -- 400 --> ERR
+    SVC -- "409 and others" --> ERR
+    CRON["@Cron jobs<br/>reminders, summaries"] --> SVC
+  end
+
+  INFRA -- "HTTPS + Bearer token<br/>refresh cookie (httpOnly)" --> JWT
+  SVC -- JSON --> INFRA
+  ERR -- "error JSON" --> INFRA
+  PRISMA --> DB[("PostgreSQL")]
+  SVC -- Nodemailer --> MAIL["Mailpit (dev SMTP)"]
+  SVC --> DISK[("uploads/<br/>attachments, avatars")]
+```
+
+What happens when you tend a habit:
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant H as useCheckIn (React Query)
+  participant C as axios client
+  participant A as NestJS API
+  participant D as PostgreSQL
+
+  U->>H: click "tend"
+  H->>H: update the cache right away (optimistic)
+  H->>C: habitsApi.checkIn(id, date)
+  C->>A: PUT /habits/:id/check-ins/:date + Bearer token
+  alt access token expired
+    A-->>C: 401
+    C->>A: POST /auth/refresh (cookie)
+    A-->>C: new access token, rotated cookie
+    C->>A: replay the PUT
+  end
+  A->>A: JwtAuthGuard, HabitOwnerGuard, check the date
+  A->>D: insert the check-in (skip duplicates)
+  A->>A: recount the streak, milestone crossed?
+  A-->>C: { streak, bestStreak, layer, milestone }
+  C-->>H: parsed with zod
+  alt milestone
+    H->>U: celebration modal (the email goes out in the background)
+  end
+  H->>A: refetch habits so the UI matches the server
+  Note over H,A: on an error the cache rolls back and the message is shown
+```
+
 ## Features (user stories)
 
 1. **Account**: As a visitor, I can register with email and password (or Google), log in, stay logged in ("keep me logged in" lasts 30 days), and log out.
